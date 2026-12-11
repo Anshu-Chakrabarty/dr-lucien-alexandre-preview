@@ -70,10 +70,24 @@ html, body {
   letter-spacing: 0.02em;
 }
 
-.panel.list a.child {
-  padding-left: 34px;
-  font-size: 12px;
-  color: #5c534c;
+.panel.list .branch {
+  position: relative;
+}
+
+.panel.list .flyout {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: calc(100% - 6px);
+  min-width: 340px;
+  padding: 6px 0;
+  background: #f3ece4;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.panel.list .branch:hover .flyout,
+.panel.list .branch:focus-within .flyout {
+  display: block;
 }
 
 .panel.mega {

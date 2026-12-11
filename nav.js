@@ -143,19 +143,29 @@
     var list = document.createElement("div");
     list.className = "panel list";
     menus[item.key].forEach(function (entry) {
-      var a = document.createElement("a");
-      a.href = entry[1];
-      a.textContent = entry[0];
-      list.appendChild(a);
       if (entry[2]) {
+        var branch = document.createElement("div");
+        branch.className = "branch";
+        var a = document.createElement("a");
+        a.href = entry[1];
+        a.textContent = entry[0];
+        branch.appendChild(a);
+        var flyout = document.createElement("div");
+        flyout.className = "flyout";
         entry[2].forEach(function (child) {
           var sub = document.createElement("a");
-          sub.className = "child";
           sub.href = child[1];
           sub.textContent = child[0];
-          list.appendChild(sub);
+          flyout.appendChild(sub);
         });
+        branch.appendChild(flyout);
+        list.appendChild(branch);
+        return;
       }
+      var link = document.createElement("a");
+      link.href = entry[1];
+      link.textContent = entry[0];
+      list.appendChild(link);
     });
     wrap.appendChild(list);
     stage.appendChild(wrap);
