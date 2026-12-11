@@ -85,8 +85,8 @@ html, body {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
-.panel.list .branch:hover .flyout,
-.panel.list .branch:focus-within .flyout {
+.panel.list .branch:hover > .flyout,
+.panel.list .branch:focus-within > .flyout {
   display: block;
 }
 

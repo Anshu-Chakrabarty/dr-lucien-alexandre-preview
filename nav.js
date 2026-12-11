@@ -146,12 +146,23 @@
       if (entry[2]) {
         var branch = document.createElement("div");
         branch.className = "branch";
+        branch.style.position = "relative";
         var a = document.createElement("a");
         a.href = entry[1];
         a.textContent = entry[0];
         branch.appendChild(a);
         var flyout = document.createElement("div");
         flyout.className = "flyout";
+        flyout.hidden = true;
+        flyout.style.display = "none";
+        flyout.style.position = "absolute";
+        flyout.style.top = "0";
+        flyout.style.left = "100%";
+        flyout.style.minWidth = "340px";
+        flyout.style.padding = "6px 0";
+        flyout.style.background = "#f3ece4";
+        flyout.style.boxShadow = "0 16px 40px rgba(0,0,0,0.28)";
+        flyout.style.zIndex = "8";
         entry[2].forEach(function (child) {
           var sub = document.createElement("a");
           sub.href = child[1];
@@ -159,6 +170,14 @@
           flyout.appendChild(sub);
         });
         branch.appendChild(flyout);
+        branch.addEventListener("mouseenter", function () {
+          flyout.hidden = false;
+          flyout.style.display = "block";
+        });
+        branch.addEventListener("mouseleave", function () {
+          flyout.hidden = true;
+          flyout.style.display = "none";
+        });
         list.appendChild(branch);
         return;
       }
