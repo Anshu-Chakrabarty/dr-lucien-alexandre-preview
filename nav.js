@@ -75,52 +75,35 @@
   ];
 
   var pills = {
-    concerns: {
-      y: 704, h: 58,
-      items: [
-        [228, 206, "concerns-spine.html", "Spine & Back Pain"],
-        [434, 292, "concerns-joint.html", "Joint & Musculoskeletal Pain"],
-        [728, 336, "concerns-nerve.html", "Complex Nerve Pain & Neuropathy"],
-        [1064, 326, "concerns-migraines.html", "Chronic Migraines & Headaches"],
-        [1390, 310, "concerns-sports.html", "Sports Injury & Athletic Recovery"]
-      ]
-    },
-    treatments: {
-      y: 704, h: 58,
-      items: [
-        [228, 230, "treatments-discseel.html", "Discseel Procedure"],
-        [448, 350, "treatments-spine.html", "Minimally Invasive Spine Procedures"],
-        [788, 330, "treatments-nerve-blocks.html", "Nerve Blocks & Neuromodulation"],
-        [1110, 260, "treatments-migraine-shield.html", "Migraine Shield Treatment"],
-        [1360, 360, "treatments-performance.html", "Performance & Longevity Treatments"]
-      ]
-    },
-    regenerative: {
-      y: 704, h: 58,
-      items: [
-        [240, 200, "regenerative-pioneer.html", "Pioneer Authority"],
-        [448, 324, "regenerative-tissue.html", "Targeted Cellular & Tissue Repair"],
-        [776, 274, "regenerative-prp.html", "Targeted PRP & Exosomes"],
-        [1048, 350, "regenerative-nonsurgical.html", "Targeted Non-Surgical Treatments"]
-      ]
-    },
-    concierge: {
-      y: 708, h: 60,
-      items: [
-        [228, 252, "concierge-direct.html", "Direct Physician Contact"],
-        [484, 290, "concierge-priority.html", "Guaranteed Priority Booking"],
-        [784, 290, "concierge-visits.html", "Extended Consultation Visits"],
-        [1084, 276, "concierge-credits.html", "Annual Procedure Credits"]
-      ]
-    },
-    about: {
-      y: 694, h: 58,
-      items: [
-        [214, 236, "about-meet.html", "Meet Dr. Alexandre"],
-        [454, 306, "about-research.html", "Decades of Cellular Research"],
-        [764, 330, "about-philosophy.html", "Diagnostic Precision Philosophy"]
-      ]
-    }
+    concerns: [
+      [690, 1040, 900, 420, "concerns-spine.html", "Spine & Back Pain"],
+      [690, 1470, 900, 410, "concerns-joint.html", "Joint & Musculoskeletal Pain"],
+      [690, 1888, 900, 400, "concerns-nerve.html", "Complex Nerve Pain & Neuropathy"],
+      [690, 2290, 900, 430, "concerns-migraines.html", "Chronic Migraines & Headaches"]
+    ],
+    treatments: [
+      [700, 1045, 880, 410, "treatments-migraine-shield.html", "Migraine & Headache Treatment"],
+      [700, 1455, 880, 385, "treatments-discseel.html", "Discseel Procedure"],
+      [700, 1840, 880, 395, "treatments-spine.html", "Minimally Invasive Spine Procedures"],
+      [700, 2235, 880, 420, "treatments-nerve-blocks.html", "Nerve Blocks & Neuromodulation"]
+    ],
+    regenerative: [
+      [700, 1065, 900, 520, "regenerative-pioneer.html", "Pioneer Authority"],
+      [700, 1595, 900, 485, "regenerative-tissue.html", "Targeted Cellular & Tissue Repair"],
+      [700, 2085, 900, 475, "regenerative-prp.html", "Targeted PRP & Exosomes"],
+      [700, 2565, 900, 500, "regenerative-nonsurgical.html", "Targeted Non-Surgical Treatments"]
+    ],
+    concierge: [
+      [690, 1015, 900, 350, "concierge-direct.html", "Direct Physician Contact"],
+      [690, 1370, 900, 385, "concierge-priority.html", "Guaranteed Priority Booking"],
+      [690, 1755, 900, 335, "concierge-visits.html", "Extended Consultation Visits"],
+      [690, 2095, 900, 400, "concierge-credits.html", "Annual Procedure Credits"]
+    ],
+    about: [
+      [690, 1060, 900, 810, "about-meet.html", "Meet Dr. Alexandre"],
+      [690, 1880, 900, 760, "about-research.html", "Decades of Cellular Research"],
+      [690, 2645, 900, 520, "about-philosophy.html", "Diagnostic Precision Philosophy"]
+    ]
   };
 
   function place(el, box) {
@@ -187,9 +170,8 @@
   }
 
   if (pills[page]) {
-    var group = pills[page];
-    group.items.forEach(function (item) {
-      addLink("hot pill", { x: item[0], y: group.y, w: item[1], h: group.h }, item[2], item[3]);
+    pills[page].forEach(function (item) {
+      addLink("hot pill", { x: item[0], y: item[1], w: item[2], h: item[3] }, item[4], item[5]);
     });
   }
 })();
