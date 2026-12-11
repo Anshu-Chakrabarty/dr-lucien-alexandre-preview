@@ -143,14 +143,22 @@
 
     var list = document.createElement("div");
     list.className = "panel list";
+    function deadLink(label) {
+      var a = document.createElement("a");
+      a.href = "#";
+      a.textContent = label;
+      a.addEventListener("click", function (event) {
+        event.preventDefault();
+      });
+      return a;
+    }
+
     menus[item.key].forEach(function (entry) {
       if (entry[2]) {
         var branch = document.createElement("div");
         branch.className = "branch";
         branch.style.position = "relative";
-        var a = document.createElement("a");
-        a.href = entry[1];
-        a.textContent = entry[0];
+        var a = deadLink(entry[0]);
         branch.appendChild(a);
         var flyout = document.createElement("div");
         flyout.className = "flyout";
@@ -165,10 +173,7 @@
         flyout.style.boxShadow = "0 16px 40px rgba(0,0,0,0.28)";
         flyout.style.zIndex = "8";
         entry[2].forEach(function (child) {
-          var sub = document.createElement("a");
-          sub.href = child[1];
-          sub.textContent = child[0];
-          flyout.appendChild(sub);
+          flyout.appendChild(deadLink(child[0]));
         });
         branch.appendChild(flyout);
         branch.addEventListener("mouseenter", function () {
@@ -182,10 +187,7 @@
         list.appendChild(branch);
         return;
       }
-      var link = document.createElement("a");
-      link.href = entry[1];
-      link.textContent = entry[0];
-      list.appendChild(link);
+      list.appendChild(deadLink(entry[0]));
     });
     wrap.appendChild(list);
     stage.appendChild(wrap);
