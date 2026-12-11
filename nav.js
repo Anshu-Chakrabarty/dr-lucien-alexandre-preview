@@ -27,39 +27,40 @@
   };
 
   var menus = {
-    concerns: null,
+    concerns: [
+      ["Spine & Back Pain", "concerns-spine.html"],
+      ["Joint & Musculoskeletal Pain", "concerns-joint.html"],
+      ["Complex Nerve Pain & Neuropathy", "concerns-nerve.html"],
+      ["Chronic Migraines & Headaches", "concerns-migraines.html"]
+    ],
     treatments: [
-      ["Treatments", "treatments.html"],
+      ["Migraine & Headache Treatments", "treatments-migraine-shield.html"],
       ["Discseel® Procedure", "treatments-discseel.html"],
       ["Minimally Invasive Spine Procedures", "treatments-spine.html"],
-      ["Nerve Blocks & Neuromodulation", "treatments-nerve-blocks.html"],
-      ["Migraine Shield Treatment", "treatments-migraine-shield.html"],
-      ["Performance & Longevity Treatments", "treatments-performance.html"]
+      ["Targeted Pain Injections & Nerve Therapies", "treatments-nerve-blocks.html", [
+        ["BVNA (Basivertebral Nerve Ablation)", "treatments-nerve-blocks.html"],
+        ["MILD (Minimally Invasive Lumbar Decompression)", "treatments-nerve-blocks.html"],
+        ["Minuteman", "treatments-nerve-blocks.html"],
+        ["Kyphoplasty", "treatments-nerve-blocks.html"],
+        ["Sacroiliac (SI) Joint Fusion", "treatments-nerve-blocks.html"]
+      ]],
+      ["Epidural", "treatments.html"],
+      ["Joint Injections", "treatments.html"],
+      ["RFA (Radiofrequency Ablation)", "treatments.html"],
+      ["SCS (Spinal Cord Stimulator)", "treatments.html"],
+      ["PNS (Peripheral Nerve Stimulator)", "treatments.html"],
+      ["DRG (Dorsal Root Ganglion)", "treatments.html"]
     ],
     regenerative: [
-      ["Regenerative Care", "regenerative.html"],
-      ["Pioneer Authority", "regenerative-pioneer.html"],
-      ["Targeted Cellular & Tissue Repair", "regenerative-tissue.html"],
-      ["Targeted PRP & Exosomes", "regenerative-prp.html"],
-      ["Targeted Non-Surgical Treatments", "regenerative-nonsurgical.html"]
-    ],
-    concierge: [
-      ["Concierge", "concierge.html"],
-      ["Direct Physician Text & Phone Line", "concierge-direct.html"],
-      ["Guaranteed Priority Booking", "concierge-priority.html"],
-      ["Extended Consultation Visits", "concierge-visits.html"],
-      ["Annual Procedure Credits", "concierge-credits.html"]
-    ],
-    about: [
-      ["About", "about.html"],
-      ["Meet Dr. Alexandre", "about-meet.html"],
-      ["Decades of Cellular Research", "about-research.html"],
-      ["Diagnostic Precision Philosophy", "about-philosophy.html"]
+      ["PRP (Platelet-Rich Plasma)", "regenerative-prp.html"],
+      ["BMAC (Bone Marrow Concentrate)", "regenerative.html"],
+      ["MFAT (Adipose Tissue Therapy)", "regenerative.html"],
+      ["Dezawa Muse Cells", "regenerative.html"],
+      ["Exosomes", "regenerative.html"]
     ],
     resources: [
-      ["Articles & Patient Guides", "resources-blogs.html"],
-      ["Educational Video Series", "resources-videos.html"],
-      ["Patient Reviews & Testimonials", "resources-testimonials.html"]
+      ["Articles & Videos", "resources-blogs.html"],
+      ["Patient Stories", "resources-testimonials.html"]
     ]
   };
 
@@ -142,7 +143,7 @@
 
   nav.forEach(function (item) {
     var box = { x: item.x, y: header.y, w: item.w, h: header.h };
-    if (item.key !== "concerns" && !menus[item.key]) {
+    if (!menus[item.key]) {
       addLink("hot", box, item.href, item.label);
       return;
     }
@@ -156,71 +157,24 @@
     hit.textContent = item.label;
     wrap.appendChild(hit);
 
-    if (item.key === "concerns") {
-      var panel = document.createElement("div");
-      panel.className = "panel mega";
-      panel.style.left = (-item.x / item.w) * 100 + "%";
-      panel.style.width = (W / item.w) * 100 + "%";
-      var shot = document.createElement("img");
-      shot.src = "Big%20Menu%20-%20Concerns.jpg";
-      shot.alt = "";
-      panel.appendChild(shot);
-      var columns = [
-        [165, 20, 250, 530, "concerns-spine.html", "Spine & Back Pain"],
-        [415, 20, 270, 530, "concerns-joint.html", "Joint & Musculoskeletal Pain"],
-        [685, 20, 260, 530, "concerns-nerve.html", "Complex Nerve Pain & Neuropathy"],
-        [945, 20, 250, 530, "concerns-migraines.html", "Chronic Migraines & Headaches"],
-        [1195, 20, 260, 530, "concerns-sports.html", "Sports Injury & Athletic Recovery"]
-      ];
-      columns.forEach(function (col) {
-        var a = document.createElement("a");
-        a.href = col[4];
-        a.setAttribute("aria-label", col[5]);
-        a.style.left = (col[0] / W) * 100 + "%";
-        a.style.top = (col[1] / 600) * 100 + "%";
-        a.style.width = (col[2] / W) * 100 + "%";
-        a.style.height = (col[3] / 600) * 100 + "%";
-        a.textContent = col[5];
-        panel.appendChild(a);
-      });
-      var specifics = [
-        [170, 160, 240, 52, "concerns-lower-back.html", "Lower Back Pain"],
-        [170, 368, 240, 52, "concerns-degenerative-disc.html", "Degenerative Disc Disease"]
-      ];
-      specifics.forEach(function (col) {
-        var a = document.createElement("a");
-        a.href = col[4];
-        a.setAttribute("aria-label", col[5]);
-        a.style.left = (col[0] / W) * 100 + "%";
-        a.style.top = (col[1] / 600) * 100 + "%";
-        a.style.width = (col[2] / W) * 100 + "%";
-        a.style.height = (col[3] / 600) * 100 + "%";
-        a.style.zIndex = "2";
-        a.textContent = col[5];
-        panel.appendChild(a);
-      });
-      var schedule = document.createElement("a");
-      schedule.href = "concierge.html";
-      schedule.setAttribute("aria-label", "Schedule consultation");
-      schedule.style.left = (1488 / W) * 100 + "%";
-      schedule.style.top = (475 / 600) * 100 + "%";
-      schedule.style.width = (270 / W) * 100 + "%";
-      schedule.style.height = (55 / 600) * 100 + "%";
-      schedule.style.zIndex = "2";
-      schedule.textContent = "Schedule consultation";
-      panel.appendChild(schedule);
-      wrap.appendChild(panel);
-    } else {
-      var list = document.createElement("div");
-      list.className = "panel list";
-      menus[item.key].forEach(function (entry) {
-        var a = document.createElement("a");
-        a.href = entry[1];
-        a.textContent = entry[0];
-        list.appendChild(a);
-      });
-      wrap.appendChild(list);
-    }
+    var list = document.createElement("div");
+    list.className = "panel list";
+    menus[item.key].forEach(function (entry) {
+      var a = document.createElement("a");
+      a.href = entry[1];
+      a.textContent = entry[0];
+      list.appendChild(a);
+      if (entry[2]) {
+        entry[2].forEach(function (child) {
+          var sub = document.createElement("a");
+          sub.className = "child";
+          sub.href = child[1];
+          sub.textContent = child[0];
+          list.appendChild(sub);
+        });
+      }
+    });
+    wrap.appendChild(list);
     stage.appendChild(wrap);
   });
 
