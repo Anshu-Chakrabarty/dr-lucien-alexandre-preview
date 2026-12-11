@@ -36,20 +36,21 @@
     treatments: [
       ["Migraine & Headache Treatments", "treatments-migraine-shield.html"],
       ["Discseel® Procedure", "treatments-discseel.html"],
-      ["Minimally Invasive Spine Procedures", "treatments-spine.html"],
-      ["Targeted Pain Injections & Nerve Therapies", "treatments-nerve-blocks.html", [
-        ["BVNA (Basivertebral Nerve Ablation)", "treatments-nerve-blocks.html"],
-        ["MILD (Minimally Invasive Lumbar Decompression)", "treatments-nerve-blocks.html"],
-        ["Minuteman", "treatments-nerve-blocks.html"],
-        ["Kyphoplasty", "treatments-nerve-blocks.html"],
-        ["Sacroiliac (SI) Joint Fusion", "treatments-nerve-blocks.html"]
+      ["Minimally Invasive Spine Procedures", "treatments-spine.html", [
+        ["BVNA (Basivertebral Nerve Ablation)", "treatments-spine.html"],
+        ["MILD (Minimally Invasive Lumbar Decompression)", "treatments-spine.html"],
+        ["Minuteman", "treatments-spine.html"],
+        ["Kyphoplasty", "treatments-spine.html"],
+        ["Sacroiliac (SI) Joint Fusion", "treatments-spine.html"]
       ]],
-      ["Epidural", "treatments.html"],
-      ["Joint Injections", "treatments.html"],
-      ["RFA (Radiofrequency Ablation)", "treatments.html"],
-      ["SCS (Spinal Cord Stimulator)", "treatments.html"],
-      ["PNS (Peripheral Nerve Stimulator)", "treatments.html"],
-      ["DRG (Dorsal Root Ganglion)", "treatments.html"]
+      ["Targeted Pain Injections & Nerve Therapies", "treatments-nerve-blocks.html", [
+        ["Epidural", "treatments-nerve-blocks.html"],
+        ["Joint Injections", "treatments-nerve-blocks.html"],
+        ["RFA (Radiofrequency Ablation)", "treatments-nerve-blocks.html"],
+        ["SCS (Spinal Cord Stimulator)", "treatments-nerve-blocks.html"],
+        ["PNS (Peripheral Nerve Stimulator)", "treatments-nerve-blocks.html"],
+        ["DRG (Dorsal Root Ganglion)", "treatments-nerve-blocks.html"]
+      ]]
     ],
     regenerative: [
       ["PRP (Platelet-Rich Plasma)", "regenerative-prp.html"],
