@@ -23,7 +23,7 @@
     regenerative: { href: "regenerative.html", x: 308, w: 196 },
     concierge: { href: "concierge.html", x: 308, w: 118 },
     about: { href: "about.html", x: 308, w: 78 },
-    resources: { href: "resources-blogs.html", x: 308, w: 118 }
+    resources: { href: "resources-articles.html", x: 308, w: 118 }
   };
 
   var menus = {
@@ -34,34 +34,34 @@
       ["Chronic Migraines & Headaches", "concerns-migraines.html"]
     ],
     treatments: [
-      ["Migraine & Headache Treatments", "treatments-migraine-shield.html"],
+      ["Migraine & Headache Treatments", "treatments-migraine.html"],
       ["Discseel® Procedure", "treatments-discseel.html"],
       ["Minimally Invasive Spine Procedures", "treatments-spine.html", [
-        ["BVNA (Basivertebral Nerve Ablation)", "treatments-spine.html"],
-        ["MILD (Minimally Invasive Lumbar Decompression)", "treatments-spine.html"],
-        ["Minuteman", "treatments-spine.html"],
-        ["Kyphoplasty", "treatments-spine.html"],
-        ["Sacroiliac (SI) Joint Fusion", "treatments-spine.html"]
+        ["BVNA (Basivertebral Nerve Ablation)", "treatments-bvna.html"],
+        ["MILD (Minimally Invasive Lumbar Decompression)", "treatments-mild.html"],
+        ["Minuteman", "treatments-minuteman.html"],
+        ["Kyphoplasty", "treatments-kyphoplasty.html"],
+        ["Sacroiliac (SI) Joint Fusion", "treatments-si.html"]
       ]],
-      ["Targeted Pain Injections & Nerve Therapies", "treatments-nerve-blocks.html", [
-        ["Epidural", "treatments-nerve-blocks.html"],
-        ["Joint Injections", "treatments-nerve-blocks.html"],
-        ["RFA (Radiofrequency Ablation)", "treatments-nerve-blocks.html"],
-        ["SCS (Spinal Cord Stimulator)", "treatments-nerve-blocks.html"],
-        ["PNS (Peripheral Nerve Stimulator)", "treatments-nerve-blocks.html"],
-        ["DRG (Dorsal Root Ganglion)", "treatments-nerve-blocks.html"]
+      ["Targeted Pain Injections & Nerve Therapies", "treatments-injections.html", [
+        ["Epidural", "treatments-epidural.html"],
+        ["Joint Injections", "treatments-joint-injections.html"],
+        ["RFA (Radiofrequency Ablation)", "treatments-rfa.html"],
+        ["SCS (Spinal Cord Stimulator)", "treatments-scs.html"],
+        ["PNS (Peripheral Nerve Stimulator)", "treatments-pns.html"],
+        ["DRG (Dorsal Root Ganglion)", "treatments-drg.html"]
       ]]
     ],
     regenerative: [
       ["PRP (Platelet-Rich Plasma)", "regenerative-prp.html"],
-      ["BMAC (Bone Marrow Concentrate)", "regenerative.html"],
-      ["MFAT (Adipose Tissue Therapy)", "regenerative.html"],
-      ["Dezawa Muse Cells", "regenerative.html"],
-      ["Exosomes", "regenerative.html"]
+      ["BMAC (Bone Marrow Concentrate)", "regenerative-bmac.html"],
+      ["MFAT (Adipose Tissue Therapy)", "regenerative-mfat.html"],
+      ["Dezawa Muse Cells", "regenerative-dezawa.html"],
+      ["Exosomes", "regenerative-exosomes.html"]
     ],
     resources: [
-      ["Articles & Videos", "resources-blogs.html"],
-      ["Patient Stories", "resources-testimonials.html"]
+      ["Articles & Videos", "resources-articles.html"],
+      ["Patient Stories", "resources-stories.html"]
     ]
   };
 
@@ -72,7 +72,7 @@
     { key: "regenerative", label: "Regenerative Care", x: 845, w: 230, href: "regenerative.html" },
     { key: "concierge", label: "Concierge", x: 1075, w: 150, href: "concierge.html" },
     { key: "about", label: "About", x: 1225, w: 110, href: "about.html" },
-    { key: "resources", label: "Resources", x: 1335, w: 160, href: "resources-blogs.html" }
+    { key: "resources", label: "Resources", x: 1335, w: 160, href: "resources-articles.html" }
   ];
 
   var pills = {
@@ -83,17 +83,12 @@
       [690, 2290, 900, 430, "concerns-migraines.html", "Chronic Migraines & Headaches"]
     ],
     treatments: [
-      [700, 1045, 880, 410, "treatments-migraine-shield.html", "Migraine & Headache Treatment"],
+      [700, 1045, 880, 410, "treatments-migraine.html", "Migraine & Headache Treatment"],
       [700, 1455, 880, 385, "treatments-discseel.html", "Discseel Procedure"],
       [700, 1840, 880, 395, "treatments-spine.html", "Minimally Invasive Spine Procedures"],
-      [700, 2235, 880, 420, "treatments-nerve-blocks.html", "Nerve Blocks & Neuromodulation"]
+      [700, 2235, 880, 420, "treatments-injections.html", "Targeted Pain Injections & Nerve Therapies"]
     ],
-    regenerative: [
-      [700, 1065, 900, 520, "regenerative-pioneer.html", "Pioneer Authority"],
-      [700, 1595, 900, 485, "regenerative-tissue.html", "Targeted Cellular & Tissue Repair"],
-      [700, 2085, 900, 475, "regenerative-prp.html", "Targeted PRP & Exosomes"],
-      [700, 2565, 900, 500, "regenerative-nonsurgical.html", "Targeted Non-Surgical Treatments"]
-    ],
+    regenerative: [],
     concierge: [
       [690, 1015, 900, 350, "concierge-direct.html", "Direct Physician Contact"],
       [690, 1370, 900, 385, "concierge-priority.html", "Guaranteed Priority Booking"],
@@ -143,13 +138,10 @@
 
     var list = document.createElement("div");
     list.className = "panel list";
-    function deadLink(label) {
+    function menuLink(label, href) {
       var a = document.createElement("a");
-      a.href = "#";
+      a.href = href;
       a.textContent = label;
-      a.addEventListener("click", function (event) {
-        event.preventDefault();
-      });
       return a;
     }
 
@@ -158,7 +150,7 @@
         var branch = document.createElement("div");
         branch.className = "branch";
         branch.style.position = "relative";
-        var a = deadLink(entry[0]);
+        var a = menuLink(entry[0], entry[1]);
         branch.appendChild(a);
         var flyout = document.createElement("div");
         flyout.className = "flyout";
@@ -173,7 +165,7 @@
         flyout.style.boxShadow = "0 16px 40px rgba(0,0,0,0.28)";
         flyout.style.zIndex = "8";
         entry[2].forEach(function (child) {
-          flyout.appendChild(deadLink(child[0]));
+          flyout.appendChild(menuLink(child[0], child[1]));
         });
         branch.appendChild(flyout);
         branch.addEventListener("mouseenter", function () {
@@ -187,7 +179,7 @@
         list.appendChild(branch);
         return;
       }
-      list.appendChild(deadLink(entry[0]));
+      list.appendChild(menuLink(entry[0], entry[1]));
     });
     wrap.appendChild(list);
     stage.appendChild(wrap);
